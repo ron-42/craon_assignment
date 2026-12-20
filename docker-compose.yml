@@ -1,0 +1,73 @@
+name: media-assistant
+
+x-backend: &backend
+  image: media-assistant-backend
+  build: ./backend
+  environment:
+    # Read from .env, or from the shell
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    AGENT_MODEL: ${AGENT_MODEL:-gpt-6-luna}
+    AGENT_EFFORT: ${AGENT_EFFORT:-low}
+    VISION_MODEL: ${VISION_MODEL:-gpt-6-luna}
+    MONGO_URL: mongodb://mongodb:27017/?directConnection=true
+    REDIS_URL: redis://redis:6379/0
+    DATA_DIR: /data
+  volumes: ["./data:/data"]
+  restart: unless-stopped
+
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:8.0.34
+    hostname: mongodb
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: ["mongo-db:/data/db", "mongo-config:/data/configdb", "mongo-search:/data/mongot"]
+    restart: unless-stopped
+
+  redis:
+    image: redis:8.8.6
+    command: redis-server --appendonly yes
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis:/data"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      mongodb: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      start_period: 60s
+      retries: 20
+
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+  # docker compose run --rm eval
+  eval:
+    <<: *backend
+    profiles: ["eval"]
+    entrypoint: ["python", "/eval/run.py"]
+    volumes: ["./eval:/eval"]
+    network_mode: "service:api"
+    restart: "no"
+
+volumes:
+  mongo-db:
+  mongo-config:
+  mongo-search:
+  redis:

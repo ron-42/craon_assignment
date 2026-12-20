@@ -1,0 +1,108 @@
+{
+ "team-meeting.mp3": [
+  {
+   "start": 0.0,
+   "end": 3.6,
+   "who": "priya",
+   "text": "Good morning everyone. Let's start with the launch date for the Heron app."
+  },
+  {
+   "start": 4.2,
+   "end": 9.4,
+   "who": "marco",
+   "text": "We planned for March second, but the payment tests are still failing on older Android phones."
+  },
+  {
+   "start": 10.0,
+   "end": 11.73,
+   "who": "priya",
+   "text": "How long do you need to fix that?"
+  },
+  {
+   "start": 12.33,
+   "end": 15.97,
+   "who": "marco",
+   "text": "One more week. So I propose we move the launch to March ninth."
+  },
+  {
+   "start": 16.57,
+   "end": 21.58,
+   "who": "priya",
+   "text": "Agreed. The launch is now March ninth. Marco, you own the payment fix."
+  },
+  {
+   "start": 22.18,
+   "end": 28.87,
+   "who": "lena",
+   "text": "On marketing, the budget is forty two thousand euros. I would spend most of it on podcasts, not on billboards."
+  },
+  {
+   "start": 29.47,
+   "end": 30.9,
+   "who": "priya",
+   "text": "Why not billboards?"
+  },
+  {
+   "start": 31.5,
+   "end": 36.9,
+   "who": "lena",
+   "text": "Last year the billboards cost us nineteen thousand and brought in almost no sign ups."
+  },
+  {
+   "start": 37.5,
+   "end": 44.27,
+   "who": "priya",
+   "text": "Fine, podcasts it is. Last topic, support. We will hire two more people before the launch."
+  },
+  {
+   "start": 44.87,
+   "end": 51.85,
+   "who": "marco",
+   "text": "One risk to mention. Our hosting contract ends on March thirty first, and nobody has renewed it yet."
+  },
+  {
+   "start": 52.45,
+   "end": 55.55,
+   "who": "priya",
+   "text": "I will call the hosting provider on Thursday. Thanks everyone."
+  }
+ ],
+ "product-demo.mp4": [
+  {
+   "start": 0.0,
+   "end": 4.66,
+   "slide": "title",
+   "text": "Welcome to this short tour of Heron, the app that helps small shops track their stock."
+  },
+  {
+   "start": 7.16,
+   "end": 11.82,
+   "slide": "dashboard",
+   "text": "This is the dashboard. It shows what sold today and which items are running low."
+  },
+  {
+   "start": 14.32,
+   "end": 18.51,
+   "slide": "scan",
+   "text": "To add a product, press the plus button and scan the barcode with your camera."
+  },
+  {
+   "start": 21.01,
+   "end": 25.1,
+   "slide": "alerts",
+   "text": "Heron can also warn you by email before an item runs out."
+  },
+  {
+   "start": 27.6,
+   "end": 31.0,
+   "slide": "pricing",
+   "text": "Here are our plans. Pick the one that suits the size of your shop."
+  },
+  {
+   "start": 33.5,
+   "end": 36.74,
+   "slide": "end",
+   "text": "Thank you for watching. You can try Heron free for fourteen days."
+  }
+ ]
+}
